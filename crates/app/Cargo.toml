@@ -1,0 +1,21 @@
+[package]
+name = "rustcast-app"
+version.workspace = true
+repository.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "rustCast launcher binary"
+
+[[bin]]
+name = "rustcast"
+path = "src/main.rs"
+
+[dependencies]
+block2.workspace = true
+dispatch2.workspace = true
+objc2.workspace = true
+objc2-app-kit.workspace = true
+objc2-foundation.workspace = true
+rustcast-core.workspace = true
+rustcast-platform.workspace = true

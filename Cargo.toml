@@ -1,0 +1,42 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/platform", "crates/app"]
+
+[workspace.package]
+version = "0.1.0"
+# Where releases are published, as https://github.com/<owner>/<name>. While it
+# is empty, rustCast has no "check for updates".
+repository = "https://github.com/thanhngochoang/rustcast"
+license = "MIT"
+edition = "2021"
+publish = false
+
+[workspace.dependencies]
+rustcast-core = { path = "crates/core" }
+rustcast-platform = { path = "crates/platform" }
+# Only the bindings that are used, to keep builds short.
+block2 = "0.6.2"
+dispatch2 = { version = "0.3.1", default-features = false, features = ["alloc"] }
+objc2 = "0.6.5"
+objc2-foundation = { version = "0.3.2", default-features = false, features = [
+    "std", "objc2-core-foundation", "NSArray", "NSAttributedString", "NSData", "NSDictionary",
+    "NSFileManager", "NSGeometry", "NSIndexSet", "NSNotification", "NSObject", "NSRange",
+    "NSString", "NSURL", "NSUndoManager",
+] }
+objc2-app-kit = { version = "0.3.2", default-features = false, features = [
+    "std", "block2", "objc2-core-foundation", "NSAccessibility", "NSAccessibilityProtocols",
+    "NSAppearance", "NSApplication", "NSAttributedString", "NSBezierPath", "NSBitmapImageRep",
+    "NSButton", "NSCell", "NSColor", "NSColorSpace", "NSControl", "NSEvent", "NSFont", "NSGraphics",
+    "NSGraphicsContext", "NSImage", "NSImageRep", "NSImageView", "NSMenu", "NSMenuItem", "NSPanel",
+    "NSParagraphStyle", "NSResponder", "NSRunningApplication", "NSScreen", "NSScrollView",
+    "NSScroller", "NSStatusBar", "NSStatusBarButton", "NSStatusItem", "NSTableColumn",
+    "NSTableHeaderView", "NSTableRowView", "NSTableView", "NSText", "NSTextField", "NSTextView",
+    "NSUserInterfaceItemIdentification", "NSView", "NSWindow", "NSWorkspace",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
